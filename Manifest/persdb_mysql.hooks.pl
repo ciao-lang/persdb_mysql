@@ -48,6 +48,7 @@ mysql_installed :-
 :- use_module(library(bundle/bundle_flags), [get_bundle_flag/2]).
 :- use_module(library(bundle/bundle_paths), [bundle_path/3]).
 :- use_module(ciaobld(third_party_config), [foreign_config_atmlist/4]).
+:- use_module(ciaobld(third_party_install), [third_party_path/2]).
 :- use_module(ciaobld(builder_aux), [add_rpath/3]).
 :- use_module(ciaobld(builder_aux), [update_file_from_clauses/3]).
 
@@ -67,13 +68,13 @@ mysql_prepare_bindings :-
         foreign_config_atmlist(persdb_mysql, mysql, 'cflags', CompilerOpts),
         foreign_config_atmlist(persdb_mysql, mysql, 'libs', LinkerOpts1),
         ( mysql_auto_install(yes) ->
-            % If installed as a third party, add ./third-party/lib
-            % to the runtime library search path
-            add_rpath(local_third_party(persdb_mysql), LinkerOpts1, LinkerOpts2)
-        ; LinkerOpts2 = LinkerOpts1
+            % If installed as a third party, ./third-party/lib
+            LibDirs = [~third_party_path(libdir)]
+        ; LibDirs = []
         ),
-        add_rpath(executable_path, LinkerOpts2, LinkerOpts),
+        add_rpath(executable_path, LinkerOpts1, LinkerOpts),
         T = [(:- extra_compiler_opts(CompilerOpts)),
+             (:- use_foreign_library_dir(LibDirs)),
              (:- extra_linker_opts(LinkerOpts))],
         update_file_from_clauses(T, ~bundle_path(persdb_mysql, 'lib/persdb_mysql/linker_opts_auto.pl'), _)
     ; true
