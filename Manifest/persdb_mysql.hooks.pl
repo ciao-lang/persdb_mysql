@@ -56,7 +56,8 @@ enabled := ~get_bundle_flag(persdb_mysql:enabled).
 
 % Prepare source for build
 % (e.g., for automatically generated code, foreign interfaces, etc.)
-'$builder_hook'(prepare_build_bin) :-
+% (hook)
+prepare_build_bin :-
     mysql_prepare_bindings.
 
 mysql_auto_install(_) :- fail.
