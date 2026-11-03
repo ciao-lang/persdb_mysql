@@ -61,7 +61,8 @@ prepare_build_bin :-
     mysql_prepare_bindings.
 
 mysql_auto_install(_) :- fail.
-m_bundle_foreign_config_tool(persdb_mysql, mysql, 'mysql_config').
+% (hook)
+foreign_config_tool(mysql, 'mysql_config').
 
 mysql_prepare_bindings :-
     ( enabled(yes) ->
