@@ -28,8 +28,8 @@ mysql_installed :-
 :- use_module(ciaobld(messages_aux), [normal_message/2]).
 :- use_module(library(llists), [flatten/2]).
 :- use_module(library(bundle/bundle_paths), [bundle_path/3]).
-:- use_module(ciaobld(third_party_config), [foreign_config_atmlist/4]).
-:- use_module(ciaobld(third_party_install), [third_party_path/2]).
+:- use_module(ciaobld(foreign_config), [foreign_config_atmlist/4]).
+:- use_module(ciaobld(foreign_install), [third_party_path/2]).
 :- use_module(ciaobld(builder_aux), [add_rpath/3]).
 :- use_module(ciaobld(builder_aux), [update_file_from_clauses/3]).
 
