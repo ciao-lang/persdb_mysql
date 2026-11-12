@@ -5,22 +5,15 @@
 % ---------------------------------------------------------------------------
 % Configuration
 
-:- use_module(ciaobld(detcheader), [detect_c_headers/1]).
 :- use_module(library(messages), [warning_message/1]).
 :- use_module(library(system), [find_executable/2]).
 :- use_module(library(process), [process_call/3]).
 :- use_module(library(lists), [append/3]).
 
-% (hook)
-can_enable(R) :-
-    ( mysql_installed -> R = yes
-    ; R = no("MySQL has not been detected (mysql/mysql.h); install its client development files first to use the MySQL interface")
-    ).
-
-mysql_installed :-
-    detect_c_headers(['mysql/mysql.h']).
-
-% Note: libmysqlclient-dev in Debian
+foreign_dep(mysql) {
+    config_tool('mysql_config').
+    comment("MySQL client development files (libmysqlclient-dev in Debian)").
+}.
 
 % ---------------------------------------------------------------------------
 % Build
@@ -40,8 +33,6 @@ prepare_build_bin :-
     mysql_prepare_bindings.
 
 mysql_auto_install(_) :- fail.
-% (hook)
-foreign_config_tool(mysql, 'mysql_config').
 
 % (not called for a disabled bundle)
 mysql_prepare_bindings :-
