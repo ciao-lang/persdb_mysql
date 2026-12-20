@@ -57,16 +57,16 @@ betweenBrackets(Str,BrackStr):-
 betweenApostrophes(Str,ApStr):-
     replaceEscapeSeqs(Str,Str0),
 %       append("'",Str0,Str1),
-    append([0''|Str0],"'",ApStr).
+    append([0'''|Str0],"'",ApStr).
 
 replaceEscapeSeqs([],[]).
-replaceEscapeSeqs([0'\\,0''|Xs],[0'\\,0''|Ys]):- % Do not escape it if it is
+replaceEscapeSeqs([0'\\,0'''|Xs],[0'\\,0'''|Ys]):- % Do not escape it if it is
     replaceEscapeSeqs(Xs,Ys), !.           % already escaped.
 replaceEscapeSeqs([0'\\,0'"|Xs],[0'\\,0'"|Ys]):- % Do not escape it if it is
     replaceEscapeSeqs(Xs,Ys), !.           % already escaped.
 replaceEscapeSeqs([0'\\,0'\\|Xs],[0'\\,0'\\|Ys]):- % Do not escape it if it is
     replaceEscapeSeqs(Xs,Ys), !.           % already escaped.
-replaceEscapeSeqs([0''|Xs],[0'\\,0''|Ys]):-
+replaceEscapeSeqs([0'''|Xs],[0'\\,0'''|Ys]):-
     replaceEscapeSeqs(Xs,Ys), !.
 replaceEscapeSeqs([0'"|Xs],[0'\\,0'"|Ys]):-
     replaceEscapeSeqs(Xs,Ys), !.
